@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCart | Global Agri-Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="brand-icon">🌿</span>
+        <h1>GreenCart</h1>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#fresh">Fresh Produce</a></li>
+        <li><a href="#herbs">Herbal Products</a></li>
+        <li><a href="#dried">Dried Goods</a></li>
+    </ul>
+    <button class="cart-toggle" onclick="toggleCart()">
+        🛒 <span class="cart-badge" id="cartCount">0</span>
+    </button>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="hero-content">
+        <h2 class="hero-title">Farm to Table,<br>Globally</h2>
+        <p class="hero-subtitle">Bioactive botanicals and heirloom produce delivered from verified regenerative farms.</p>
+        <div class="harvest-indicator">
+            <span class="pulse-dot"></span>
+            <span>Live Harvest Tracking Active</span>
+        </div>
+    </div>
+    <div class="sprout-container">
+        <div class="sprout-loader"></div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+    <div class="section-header">
+        <h3>Fresh Arrivals</h3>
+        <p class="section-subtitle">Harvested within 48 hours</p>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        
+        <!-- Product 1 -->
+        <article class="product-card" data-id="1" data-name="Organic Sage" data-price="12.99" data-harvest="2026-01-27">
+            <div class="product-visual">
+                <div class="freshness-ring" data-days="1">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" stroke-dasharray="90, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="days-badge">1d</div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&h=300&fit=crop" alt="Organic Sage" class="product-img">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Organic Sage</h4>
+                <p class="farmer-name">Mountain Herb Farm, Colorado</p>
+                <div class="product-meta">
+                    <span class="price">$12.99</span>
+                    <span class="unit">per bunch</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(1, 'Organic Sage', 12.99)">
+                    <span>Add to Harvest Basket</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card" data-id="2" data-name="Heirloom Tomatoes" data-price="6.50" data-harvest="2026-01-26">
+            <div class="product-visual">
+                <div class="freshness-ring" data-days="2">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="days-badge">2d</div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop" alt="Tomatoes" class="product-img">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Heirloom Tomatoes</h4>
+                <p class="farmer-name">Sunset Valley Organics</p>
+                <div class="product-meta">
+                    <span class="price">$6.50</span>
+                    <span class="unit">per lb</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(2, 'Heirloom Tomatoes', 6.50)">
+                    <span>Add to Harvest Basket</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card" data-id="3" data-name="Dried Turmeric" data-price="8.00" data-harvest="2025-12-15">
+            <div class="product-visual">
+                <div class="freshness-ring stable" data-days="45">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="days-badge">∞</div>
+                </div>
+                <span class="product-tag">Dried</span>
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=300&fit=crop" alt="Turmeric" class="product-img">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Dried Turmeric Root</h4>
+                <p class="farmer-name">Spice Route Co-op, India</p>
+                <div class="product-meta">
+                    <span class="price">$8.00</span>
+                    <span class="unit">per 100g</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(3, 'Dried Turmeric', 8.00)">
+                    <span>Add to Harvest Basket</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card" data-id="4" data-name="Fresh Rosemary" data-price="4.99" data-harvest="2026-01-28">
+            <div class="product-visual">
+                <div class="freshness-ring" data-days="0">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="days-badge">0d</div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1515586838455-8f8f940d6853?w=400&h=300&fit=crop" alt="Rosemary" class="product-img">
+            </div>
+            <div class="product-info">
+                <h4 class="product-name">Fresh Rosemary</h4>
+                <p class="farmer-name">Urban Garden Project</p>
+                <div class="product-meta">
+                    <span class="price">$4.99</span>
+                    <span class="unit">per bunch</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(4, 'Fresh Rosemary', 4.99)">
+                    <span>Add to Harvest Basket</span>
+                </button>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Harvest Basket</h3>
+        <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    
+    <div class="cart-content" id="cartContent">
+        <div class="empty-state" id="emptyState">
+            <span class="empty-icon">🌱</span>
+            <p>Your basket is empty</p>
+            <small>Add fresh produce to begin</small>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Subtotal</span>
+            <span class="total-price" id="cartTotal">$0.00</span>
+        </div>
+        <p class="shipping-note">Shipping calculated at checkout</p>
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Shipping →
+        </button>
+    </div>
+</aside>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span>🌿</span>
+            <p>GreenCart Agri-Marketplace</p>
+        </div>
+        <div class="trust-badges">
+            <span>🌱 Organic Certified</span>
+            <span>🚚 Global Cold Chain</span>
+            <span>🛡️ Secure Trade</span>
+        </div>
+    </div>
+    <p class="copyright">© 2026 Connecting farmers globally. Harvest fresh.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

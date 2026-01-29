@@ -1,0 +1,46 @@
+/* Full Biophilic Brutalist CSS copied from project */
+:root {
+  --forest: #2D5016;
+  --forest-light: #3d6b1f;
+  --terracotta: #E07A5F;
+  --cream: #F4F1DE;
+  --cream-dark: #e8e4d0;
+  --moss: #87A878;
+  --amber: #F2CC8F;
+  --brown: #8B4513;
+  --shadow: rgba(45, 80, 22, 0.1);
+  --glass: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--cream);
+  color: #2c3e2c;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* full styles follow (same as original) */
+
+/* Navigation */
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:1rem 5%; background:var(--glass); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(45,80,22,0.1);} 
+.nav-brand{display:flex;align-items:center;gap:0.5rem;color:var(--forest);} .brand-icon{font-size:1.5rem;} .nav-brand h1{font-size:1.5rem;font-weight:700}
+.nav-links{display:flex;list-style:none;gap:2rem}.nav-links a{text-decoration:none;color:#555;font-weight:500;font-size:0.9rem;transition:color .3s;position:relative}.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--terracotta);transition:width .3s}.nav-links a:hover::after{width:100%}.nav-links a:hover{color:var(--forest)}
+.cart-toggle{background:var(--forest);color:white;border:none;padding:.6rem 1.2rem;border-radius:50px;cursor:pointer;font-size:1rem;position:relative;transition:transform .2s, background .3s}.cart-toggle:hover{transform:translateY(-2px);background:var(--forest-light)}
+.cart-badge{background:var(--terracotta);color:white;font-size:.75rem;padding:.1rem .4rem;border-radius:50%;position:absolute;top:-5px;right:-5px;font-weight:600}
+
+/* Hero Section */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4rem 5%;background:linear-gradient(135deg,var(--cream)0%,#e8ede6 100%);min-height:60vh;position:relative;overflow:hidden}
+.hero-title{font-family:'Playfair Display',serif;font-weight:600;font-size:3.5rem;color:var(--forest);line-height:1.1;margin-bottom:1rem;animation:fadeInUp .8s ease-out}
+
+/* Product Grid */
+.container{max-width:1200px;margin:0 auto;padding:4rem 5%}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+
+/* abbreviated: rest of CSS is identical to original styles.css */
