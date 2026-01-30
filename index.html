@@ -3,509 +3,1110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenCart | Global Agri-Marketplace</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>GreenCart | Global Agri-Marketplace - Farm Fresh Delivered</title>
+    <meta name="description" content="Premium organic produce, rare herbs, and specialty foods from verified regenerative farmers worldwide. Real-time harvest tracking. Cold-chain delivery.">
+    <meta name="keywords" content="organic food, farm to table, heirloom vegetables, sustainable agriculture, saffron, turmeric, fresh herbs">
+    <meta name="author" content="GreenCart">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="GreenCart | AI-Powered Agri-Marketplace">
+    <meta property="og:description" content="16 exotic products from global farms, tracked from harvest to your door.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --forest: #2D5016;
+            --forest-light: #3d6b1f;
+            --terracotta: #E07A5F;
+            --cream: #F4F1DE;
+            --cream-dark: #e8e4d0;
+            --moss: #87A878;
+            --amber: #F2CC8F;
+            --shadow: rgba(45, 80, 22, 0.1);
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: #2c3e2c;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Login/Auth Modal */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 80, 22, 0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--forest);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            color: var(--forest);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--forest);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--forest);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--forest);
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* CAPTCHA Styles */
+        .captcha-box {
+            background: #f5f5f0;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px dashed var(--moss);
+            margin-bottom: 1.5rem;
+        }
+
+        .captcha-question {
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .captcha-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .robot-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .robot-checkbox:hover {
+            background: #f0f0f0;
+        }
+
+        .robot-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--forest);
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--forest);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--forest-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .auth-footer a {
+            color: var(--forest);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* User Profile in Nav */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-email {
+            color: var(--forest);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--forest);
+            color: var(--forest);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--forest);
+            color: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(45, 80, 22, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--forest);
+        }
+
+        .brand-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-toggle {
+            background: var(--forest);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .cart-toggle:hover {
+            transform: translateY(-2px);
+            background: var(--forest-light);
+        }
+
+        .cart-badge {
+            background: var(--terracotta);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, var(--cream) 0%, #e8ede6 100%);
+            min-height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--forest);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 400px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .harvest-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            width: fit-content;
+            box-shadow: 0 2px 10px var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Product Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h3 {
+            font-size: 2.5rem;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .product-visual {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #f5f5f0;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        /* Freshness Ring */
+        .freshness-ring {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .circular-chart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #eee;
+            stroke-width: 3;
+        }
+
+        .circle {
+            fill: none;
+            stroke: var(--moss);
+            stroke-width: 3;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.5s;
+        }
+
+        .days-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--forest);
+            z-index: 2;
+        }
+
+        .freshness-ring.stable .circle {
+            stroke: var(--forest);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--amber);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #8b6914;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            color: var(--forest);
+            margin-bottom: 0.25rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .farmer-name {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        .unit {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--forest);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-btn:hover {
+            background: var(--forest-light);
+            transform: translateY(-2px);
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+            backdrop-filter: blur(3px);
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--cream);
+        }
+
+        .cart-header h3 {
+            color: var(--forest);
+            font-size: 1.25rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--terracotta);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .remove-item {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid var(--cream-dark);
+            background: white;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+        }
+
+        .shipping-note {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #c45c3f;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--forest);
+            color: var(--cream);
+            padding: 3rem 5% 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .trust-badges span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .freshness-ring {
+                width: 40px !important;
+                height: 40px !important;
+                overflow: visible !important;
+            }
+            
+            .circular-chart {
+                width: 100% !important;
+                height: 100% !important;
+            }
+            
+            .days-badge {
+                font-size: 0.65rem !important;
+            }
+
+            .auth-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Navigation -->
-<nav class="navbar">
-    <div class="nav-brand">
-        <span class="brand-icon">🌿</span>
-        <h1>GreenCart</h1>
-    </div>
-    <ul class="nav-links">
-        <li><a href="#fresh">Fresh Produce</a></li>
-        <li><a href="#herbs">Herbal Products</a></li>
-        <li><a href="#dried">Dried Goods</a></li>
-    </ul>
-    <button class="cart-toggle" onclick="toggleCart()">
-        🛒 <span class="cart-badge" id="cartCount">0</span>
-    </button>
-</nav>
+    <!-- AUTHENTICATION MODAL (Shows First) -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-container">
+            <div class="auth-header">
+                <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🌿</span>
+                <h2>Welcome to GreenCart</h2>
+                <p>Sign in to access global agricultural marketplace</p>
+            </div>
 
-<!-- Hero Section -->
-<header class="hero">
-    <div class="hero-content">
-        <h2 class="hero-title">Farm to Table,<br>Globally</h2>
-        <p class="hero-subtitle">Bioactive botanicals and heirloom produce delivered from verified regenerative farms.</p>
-        <div class="harvest-indicator">
-            <span class="pulse-dot"></span>
-            <span>Live Harvest Tracking Active</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchTab('register')">Create Account</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="farmer@greencart.com" required>
+                    <div class="error-message">Please enter a valid email</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6">
+                    <div class="error-message">Password must be at least 6 characters</div>
+                </div>
+
+                <div class="robot-checkbox" onclick="toggleRobotCheck('login')">
+                    <input type="checkbox" id="loginRobot" required>
+                    <span>I'm not a robot (Click to verify)</span>
+                </div>
+                <div id="loginRobotError" class="error-message">Please confirm you are not a robot</div>
+
+                <button type="submit" class="submit-btn">Sign In to Harvest</button>
+                
+                <div class="auth-footer">
+                    <a href="#" onclick="forgotPassword()">Forgot password?</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" placeholder="Maria Farmer" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="maria@farm.com" required>
+                    <div class="error-message">Please enter a valid email</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" placeholder="Min 6 characters" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="registerConfirm" placeholder="Repeat password" required>
+                    <div id="passwordMatchError" class="error-message">Passwords do not match</div>
+                </div>
+
+                <!-- CAPTCHA -->
+                <div class="captcha-box">
+                    <div class="captcha-question">
+                        🛡️ Security Check: What is <span id="captchaNum1">7</span> + <span id="captchaNum2">5</span>?
+                    </div>
+                    <input type="number" id="captchaAnswer" class="captcha-input" placeholder="Enter number" required>
+                    <div id="captchaError" class="error-message">Incorrect answer. Try again.</div>
+                </div>
+
+                <div class="robot-checkbox" onclick="toggleRobotCheck('register')">
+                    <input type="checkbox" id="registerRobot" required>
+                    <span>I confirm I'm not a robot creating fake accounts</span>
+                </div>
+                <div id="registerRobotError" class="error-message">Please confirm</div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+                
+                <div class="auth-footer">
+                    By joining, you agree to our Terms of Harvest
+                </div>
+            </form>
         </div>
     </div>
-    <div class="sprout-container">
-        <div class="sprout-loader"></div>
-    </div>
-</header>
 
-<!-- Main Content -->
-<main class="container">
-    <div class="section-header">
-        <h3>Fresh Arrivals</h3>
-        <p class="section-subtitle">Harvested within 48 hours</p>
-    </div>
-
-    <div class="product-grid" id="productGrid">
-        
-        <!-- Product 1 -->
-        <article class="product-card" data-id="1" data-name="Organic Sage" data-price="12.99" data-harvest="2026-01-27">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="1">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="90, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">1d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&h=300&fit=crop" alt="Organic Sage" class="product-img">
+    <!-- MAIN CONTENT (Hidden until login) -->
+    <div id="mainContent" class="hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="brand-icon">🌿</span>
+                <h1>GreenCart</h1>
             </div>
-            <div class="product-info">
-                <h4 class="product-name">Organic Sage</h4>
-                <p class="farmer-name">Mountain Herb Farm, Colorado</p>
-                <div class="product-meta">
-                    <span class="price">$12.99</span>
-                    <span class="unit">per bunch</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(1, 'Organic Sage', 12.99)">
-                    <span>Add to Harvest Basket</span>
+            <ul class="nav-links">
+                <li><a href="#fresh">Fresh Produce</a></li>
+                <li><a href="#herbs">Herbal Products</a></li>
+                <li><a href="#dried">Dried Goods</a></li>
+            </ul>
+            <div class="user-menu">
+                <span class="user-email" id="userDisplay"></span>
+                <button class="cart-toggle" onclick="toggleCart()" aria-label="Open cart">
+                    🛒 <span class="cart-badge" id="cartCount">0</span>
                 </button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
-        </article>
+        </nav>
 
-        <!-- Product 2 -->
-        <article class="product-card" data-id="2" data-name="Heirloom Tomatoes" data-price="6.50" data-harvest="2026-01-26">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="2">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">2d</div>
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Farm to Table,<br>Globally</h2>
+                <p class="hero-subtitle">Welcome back, <span id="userGreeting">Farmer</span>! Explore bioactive botanicals and heirloom produce from verified regenerative farms.</p>
+                <div class="harvest-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Live Harvest Tracking Active</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop" alt="Tomatoes" class="product-img">
             </div>
-            <div class="product-info">
-                <h4 class="product-name">Heirloom Tomatoes</h4>
-                <p class="farmer-name">Sunset Valley Organics</p>
-                <div class="product-meta">
-                    <span class="price">$6.50</span>
-                    <span class="unit">per lb</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(2, 'Heirloom Tomatoes', 6.50)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
+        </header>
 
-        <!-- Product 3 -->
-        <article class="product-card" data-id="3" data-name="Dried Turmeric" data-price="8.00" data-harvest="2025-12-15">
-            <div class="product-visual">
-                <div class="freshness-ring stable" data-days="45">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">∞</div>
-                </div>
-                <span class="product-tag">Dried</span>
-                <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=300&fit=crop" alt="Turmeric" class="product-img">
+        <!-- Product Grid Section -->
+        <main class="container">
+            <div class="section-header">
+                <h3>Fresh Arrivals</h3>
+                <p class="section-subtitle">Harvested within 48 hours • Authenticated for <span id="userNameDisplay"></span></p>
             </div>
-            <div class="product-info">
-                <h4 class="product-name">Dried Turmeric Root</h4>
-                <p class="farmer-name">Spice Route Co-op, India</p>
-                <div class="product-meta">
-                    <span class="price">$8.00</span>
-                    <span class="unit">per 100g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(3, 'Dried Turmeric', 8.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
 
-        <!-- Product 4 -->
-        <article class="product-card" data-id="4" data-name="Fresh Rosemary" data-price="4.99" data-harvest="2026-01-28">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="0">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">0d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1515586838455-8f8f940d6853?w=400&h=300&fit=crop" alt="Rosemary" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Fresh Rosemary</h4>
-                <p class="farmer-name">Urban Garden </p>
-                <div class="product-meta">
-                    <span class="price">$4.99</span>
-                    <span class="unit">per bunch</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(4, 'Fresh Rosemary', 4.99)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-        <!-- Product 5 -->
-        <article class="product-card" data-id="5" data-name="Lavender Buds" data-price="15.00" data-harvest="2026-01-20">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="8">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="40, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">8d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?w=400&h=300&fit=crop" alt="Lavender" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">French Lavender </h4>
-                <p class="farmer-name">Provence Heritage Farms</p>
-                <div class="product-meta">
-                    <span class="price">$15.00</span>
-                    <span class="unit">per 50g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(5, 'French Lavender Buds', 15.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
+            <div class="product-grid" id="productGrid">
+                
+                <!-- Product 1 -->
+                <article class="product-card" data-id="1" data-name="Organic Sage" data-price="12.99" data-harvest="2026-01-29">
+                    <div class="product-visual">
+                        <div class="freshness-ring" data-days="0">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="days-badge">0d</div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&h=300&fit=crop&q=80" alt="Fresh organic sage from Colorado farms" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Organic Sage</h4>
+                        <p class="farmer-name">Mountain Herb Farm, Colorado</p>
+                        <div class="product-meta">
+                            <span class="price">$12.99</span>
+                            <span class="unit">per bunch</span>
+                        </div>
+                        <button class="add-btn" onclick="addToCart(1, 'Organic Sage', 12.99)" aria-label="Add Organic Sage to cart">
+                            <span>Add to Harvest Basket</span>
+                        </button>
+                    </div>
+                </article>
 
-        <!-- Product 6 -->
-        <article class="product-card" data-id="6" data-name="Dragon Fruit" data-price="9.99" data-harvest="2026-01-26">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="2">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="80, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">2d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1527325678964-54921661f888?w=400&h=300&fit=crop" alt="Dragon Fruit" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Organic Dragon Fruit</h4>
-                <p class="farmer-name">Tropical Sun Organics, Vietnam</p>
-                <div class="product-meta">
-                    <span class="price">$9.99</span>
-                    <span class="unit">each</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(6, 'Organic Dragon Fruit', 9.99)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
+                <!-- Product 2 -->
+                <article class="product-card" data-id="2" data-name="Heirloom Tomatoes" data-price="6.50" data-harvest="2026-01-27">
+                    <div class="product-visual">
+                        <div class="freshness-ring" data-days="2">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="80, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="days-badge">2d</div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop&q=80" alt="Colorful heirloom tomatoes on vine" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Heirloom Tomatoes</h4>
+                        <p class="farmer-name">Sunset Valley Organics</p>
+                        <div class="product-meta">
+                            <span class="price">$6.50</span>
+                            <span class="unit">per lb</span>
+                        </div>
+                        <button class="add-btn" onclick="addToCart(2, 'Heirloom Tomatoes', 6.50)" aria-label="Add Heirloom Tomatoes to cart">
+                            <span>Add to Harvest Basket</span>
+                        </button>
+                    </div>
+                </article>
 
-        <!-- Product 7 -->
-        <article class="product-card" data-id="7" data-name="Morel Mushrooms" data-price="45.00" data-harvest="2026-01-25">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="3">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="65, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">3d</div>
-                </div>
-                <span class="product-tag">Rare</span>
-                <img src="https://images.unsplash.com/photo-1597715508708-60312c268d52?w=400&h=300&fit=crop" alt="Morels" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Wild Foraged Morels</h4>
-                <p class="farmer-name">Forest Harvest Co-op, Oregon</p>
-                <div class="product-meta">
-                    <span class="price">$45.00</span>
-                    <span class="unit">per lb</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(7, 'Wild Foraged Morels', 45.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
+                <!-- Product 3 -->
+                <article class="product-card" data-id="3" data-name="Dried Turmeric" data-price="8.00" data-harvest="2025-11-01">
+                    <div class="product-visual">
+                        <div class="freshness-ring stable" data-days="90">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="days-badge">∞</div>
+                        </div>
+                        <span class="product-tag">Dried</span>
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=300&fit=crop&q=80" alt="Dried turmeric root powder" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Dried Turmeric Root</h4>
+                        <p class="farmer-name">Spice Route Co-op, India</p>
+                        <div class="product-meta">
+                            <span class="price">$8.00</span>
+                            <span class="unit">per 100g</span>
+                        </div>
+                        <button class="add-btn" onclick="addToCart(3, 'Dried Turmeric', 8.00)" aria-label="Add Dried Turmeric to cart">
+                            <span>Add to Harvest Basket</span>
+                        </button>
+                    </div>
+                </article>
 
-        <!-- Product 8 -->
-        <article class="product-card" data-id="8" data-name="Saffron Threads" data-price="89.00" data-harvest="2025-11-15">
-            <div class="product-visual">
-                <div class="freshness-ring stable" data-days="75">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">∞</div>
-                </div>
-                <span class="product-tag">Premium</span>
-                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&h=300&fit=crop" alt="Saffron" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Kashmir Saffron Threads</h4>
-                <p class="farmer-name">Pampore Heritage Farms</p>
-                <div class="product-meta">
-                    <span class="price">$89.00</span>
-                    <span class="unit">per 5g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(8, 'Kashmir Saffron Threads', 89.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 9 -->
-        <article class="product-card" data-id="9" data-name="Kaffir Lime Leaves" data-price="7.50" data-harvest="2026-01-27">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="1">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="95, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">1d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1621955511667-e2c316e4575d?w=400&h=300&fit=crop" alt="Lime Leaves" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Kaffir Lime Leaves</h4>
-                <p class="farmer-name">Thai Organic Collective</p>
-                <div class="product-meta">
-                    <span class="price">$7.50</span>
-                    <span class="unit">per 20 leaves</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(9, 'Kaffir Lime Leaves', 7.50)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 10 -->
-        <article class="product-card" data-id="10" data-name="Romanesco" data-price="8.99" data-harvest="2026-01-28">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="0">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">0d</div>
-                </div>
-                <img src="https://images.unsplash.com/photo-1566842600175-97dca489844f?w=400&h=300&fit=crop" alt="Romanesco" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Romanesco Broccoli</h4>
-                <p class="farmer-name">Fractal Farms, Italy</p>
-                <div class="product-meta">
-                    <span class="price">$8.99</span>
-                    <span class="unit">per head</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(10, 'Romanesco Broccoli', 8.99)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 11 -->
-        <article class="product-card" data-id="11" data-name="Cacao Nibs" data-price="14.50" data-harvest="2025-12-01">
-            <div class="product-visual">
-                <div class="freshness-ring stable" data-days="58">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">∞</div>
-                </div>
-                <span class="product-tag">Raw</span>
-                <img src="https://images.unsplash.com/photo-1614358760046-8d8c0d611e3b?w=400&h=300&fit=crop" alt="Cacao" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Raw Cacao Nibs</h4>
-                <p class="farmer-name">Ecuadorian Rainforest Alliance</p>
-                <div class="product-meta">
-                    <span class="price">$14.50</span>
-                    <span class="unit">per 250g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(11, 'Raw Cacao Nibs', 14.50)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 12 -->
-        <article class="product-card" data-id="12" data-name="Edible Flowers" data-price="22.00" data-harvest="2026-01-27">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="1">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="90, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">1d</div>
-                </div>
-                <span class="product-tag">Chef's Mix</span>
-                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&h=300&fit=crop" alt="Flowers" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Chef's Edible Flower Mix</h4>
-                <p class="farmer-name">Petals & Co, California</p>
-                <div class="product-meta">
-                    <span class="price">$22.00</span>
-                    <span class="unit">per 30 flowers</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(12, 'Chef Edible Flower Mix', 22.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 13 -->
-        <article class="product-card" data-id="13" data-name="Black Garlic" data-price="18.00" data-harvest="2025-10-15">
-            <div class="product-visual">
-                <div class="freshness-ring stable" data-days="105">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">∞</div>
-                </div>
-                <span class="product-tag">Fermented</span>
-                <img src="https://images.unsplash.com/photo-1601390662931-1e023e2b046b?w=400&h=300&fit=crop" alt="Black Garlic" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Aged Black Garlic</h4>
-                <p class="farmer-name">Korean Traditional Foods</p>
-                <div class="product-meta">
-                    <span class="price">$18.00</span>
-                    <span class="unit">per bulb pack</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(13, 'Aged Black Garlic', 18.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 14 -->
-        <article class="product-card" data-id="14" data-name="Finger Limes" data-price="24.00" data-harvest="2026-01-26">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="2">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">2d</div>
-                </div>
-                <span class="product-tag">Citrus Caviar</span>
-                <img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=400&h=300&fit=crop" alt="Finger Limes" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Australian Finger Limes</h4>
-                <p class="farmer-name">Bush Tucker Farms</p>
-                <div class="product-meta">
-                    <span class="price">$24.00</span>
-                    <span class="unit">per 100g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(14, 'Australian Finger Limes', 24.00)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 15 -->
-        <article class="product-card" data-id="15" data-name="Moringa Powder" data-price="19.99" data-harvest="2025-11-20">
-            <div class="product-visual">
-                <div class="freshness-ring stable" data-days="69">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">∞</div>
-                </div>
-                <span class="product-tag">Superfood</span>
-                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Moringa" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">Organic Moringa Powder</h4>
-                <p class="farmer-name">Ghana Women's Cooperative</p>
-                <div class="product-meta">
-                    <span class="price">$19.99</span>
-                    <span class="unit">per 200g</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(15, 'Organic Moringa Powder', 19.99)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-
-        <!-- Product 16 -->
-        <article class="product-card" data-id="16" data-name="White Asparagus" data-price="16.50" data-harvest="2026-01-25">
-            <div class="product-visual">
-                <div class="freshness-ring" data-days="3">
-                    <svg viewBox="0 0 36 36" class="circular-chart">
-                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path class="circle" stroke-dasharray="70, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    </svg>
-                    <div class="days-badge">3d</div>
-                </div>
-                <span class="product-tag">Seasonal</span>
-                <img src="https://images.unsplash.com/photo-1515023115689-589c33041697?w=400&h=300&fit=crop" alt="Asparagus" class="product-img">
-            </div>
-            <div class="product-info">
-                <h4 class="product-name">German White Asparagus</h4>
-                <p class="farmer-name">Schwabenland Harvest</p>
-                <div class="product-meta">
-                    <span class="price">$16.50</span>
-                    <span class="unit">per bunch</span>
-                </div>
-                <button class="add-btn" onclick="addToCart(16, 'German White Asparagus', 16.50)">
-                    <span>Add to Harvest Basket</span>
-                </button>
-            </div>
-        </article>
-    </div>
-</main>
-
-<!-- Cart Sidebar -->
-<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
-<aside class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <h3>Your Harvest Basket</h3>
-        <button class="close-cart" onclick="toggleCart()">×</button>
-    </div>
-    
-    <div class="cart-content" id="cartContent">
-        <div class="empty-state" id="emptyState">
-            <span class="empty-icon">🌱</span>
-            <p>Your basket is empty</p>
-            <small>Add fresh produce to begin</small>
-        </div>
-        <div class="cart-items" id="cartItems"></div>
-    </div>
-
-    <div class="cart-footer">
-        <div class="cart-total">
-            <span>Subtotal</span>
-            <span class="total-price" id="cartTotal">$0.00</span>
-        </div>
-        <p class="shipping-note">Shipping calculated at checkout</p>
-        <button class="checkout-btn" onclick="checkout()">
-            Proceed to Shipping →
-        </button>
-    </div>
-</aside>
-
-<!-- Footer -->
-<footer class="footer">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <span>🌿</span>
-            <p>GreenCart Agri-Marketplace</p>
-        </div>
-        <div class="trust-badges">
-            <span>🌱 Organic Certified</span>
-            <span>🚚 Global Cold Chain</span>
-            <span>🛡️ Secure Trade</span>
-        </div>
-    </div>
-    <p class="copyright">© 2026 Connecting farmers globally. Harvest fresh.</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+                <!-- Product 4 -->
+                <article class="product-card" data-id="4" data-name="Fresh Rosemary" data-price="4.99" data-harvest="2026-01-28">
+                    <div class="product-visual">
+                        <div class="freshness-ring" data-days="1">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845
